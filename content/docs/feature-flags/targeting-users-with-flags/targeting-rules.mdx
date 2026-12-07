@@ -77,7 +77,69 @@ FeatBit supports the following operators:
 | matches, does not match | string | Regular expression match |
 | contains, does not contain | string | Substring match |
 | greater than `>`, less than `<`, greater than or equal to `>=`, less than or equal to `<=` | number | Numeric comparisons |
+| SemVer is one of, SemVer is not one of | string | Semantic version equality. See [Semantic version comparisons](#semantic-version-comparisons). |
+| SemVer `>`, SemVer `<`, SemVer `>=`, SemVer `<=` | string | Semantic version ordering. See [Semantic version comparisons](#semantic-version-comparisons). |
 | user is in segment, user is not in segment | segment names | User is included or excluded by the targeting rules for the named segments. To learn more, read [User segments](../users-and-user-segments/user-segments.md). |
+
+### Semantic version comparisons
+
+<Callout type="info">
+Semantic version targeting is supported in FeatBit versions **greater than 6.1.3** (`> 6.1.3`). Upgrade the UI/API and Evaluation Server to a version above 6.1.3 to configure and evaluate SemVer rules. FeatBit 6.1.3 and earlier do not support this feature.
+</Callout>
+
+Use semantic version (SemVer) operators to target users by an application or device version. These operators work in both flag targeting rules and user segment rules.
+
+Pass the version as a custom user attribute with a string value, such as `appVersion` with the value `"2.1.0"`. In the rule editor, select that attribute and an operator from the **Semantic version** group. For example, select **SemVer >=**, enter `2.1.0`, and serve `true` to enable a feature for matching users.
+
+The **SemVer is one of** and **SemVer is not one of** operators accept a list of versions. The ordering operators accept a single version. To express a range, add two conditions to the same rule, such as `appVersion` **SemVer >=** `2.1.0` and `appVersion` **SemVer &lt;** `3.0.0`. Both conditions must match.
+
+#### Version format and ordering
+
+FeatBit follows [Semantic Versioning 2.0.0](https://semver.org/), with an extension that allows omitted minor and patch components. Missing components default to zero: `2` and `2.0` both compare equal to `2.0.0`. This also applies to versions with suffixes: `2-beta.1` compares equal to `2.0.0-beta.1`.
+
+* Major, minor, and patch components are compared numerically, in that order. For example, `2.10.0` is greater than `2.9.0`.
+* A pre-release version has lower precedence than the same version without a pre-release suffix: `2.1.0-rc.1` is less than `2.1.0`.
+* Pre-release identifiers follow SemVer ordering and are case-sensitive. For example, `2.1.0-beta.2` is less than `2.1.0-beta.10`.
+* Build metadata does not affect ordering or SemVer equality. For example, `2.1.0+build.1` and `2.1.0+build.2` compare equal.
+
+<Callout type="info">
+A condition such as **SemVer >=** `2.1.0` does not match `2.1.0-rc.1`. To include a specific pre-release and subsequent versions, use that pre-release as the lower bound, such as **SemVer >=** `2.1.0-rc.1`.
+</Callout>
+
+Use SemVer operators when comparing versions. Ordinary string equality does not normalize omitted components or ignore build metadata, and numeric operators do not implement version ordering.
+
+#### Invalid or missing versions
+
+Values must be valid version strings. Prefixes such as `v2.1.0`, surrounding whitespace, leading zeroes such as `02.1.0`, and package version ranges such as `^2.1.0` or `2.x` are not supported.
+
+If the user's attribute is missing, empty, or invalid, the condition does not match, including **SemVer is not one of**. Invalid rule values also do not match; for list operators, the list must be non-empty and every entry must be a valid version string.
+
+#### SDK and server compatibility
+
+Server-side SDKs evaluate rules locally. Use the following minimum versions or later before adding SemVer conditions to flags or segments evaluated by your applications:
+
+| Server-side SDK | Minimum version |
+| --- | --- |
+| .NET | [2.2.0](https://github.com/featbit/featbit-dotnet-sdk/releases/tag/v2.2.0) |
+| Go | [2.2.0](https://github.com/featbit/featbit-go-sdk/releases/tag/v2.2.0) |
+| Java | [1.6.0](https://github.com/featbit/featbit-java-sdk/releases/tag/v1.6.0) |
+| Node.js | [1.5.0](https://github.com/featbit/featbit-node-server-sdk/releases/tag/v1.5.0) |
+| Python | [1.3.0](https://github.com/featbit/featbit-python-sdk/releases/tag/v1.3.0) |
+| Rust | [0.3.0](https://github.com/featbit/featbit-rust-sdk/releases/tag/v0.3.0) |
+| Ruby | Not supported in [0.1.0](https://github.com/featbit/featbit-ruby-server-sdk/releases/tag/v0.1.0) |
+
+For server-side OpenFeature integrations, use the following provider versions or later, together with a compatible underlying FeatBit SDK from the table above. These provider releases require SDK versions that support SemVer targeting:
+
+| Server-side OpenFeature provider | Minimum version |
+| --- | --- |
+| .NET | [1.1.0](https://github.com/featbit/openfeature-provider-dotnet-server/releases/tag/v1.1.0) |
+| Go | [2.2.0](https://github.com/featbit/openfeature-provider-golang-server/releases/tag/v2.2.0) |
+| Java | [2.0.1](https://github.com/featbit/openfeature-provider-java-server/releases/tag/v2.0.1) |
+| Node.js | [1.5.0](https://github.com/featbit/openfeature-provider-node-server/releases/tag/v1.5.0) |
+| Python | [1.3.0](https://github.com/featbit/openfeature-provider-python-server/releases/tag/v1.3.0) |
+| Rust | [0.3.0](https://github.com/featbit/openfeature-provider-rust-server/releases/tag/v0.3.0) |
+
+Client-side SDKs and OpenFeature providers receive evaluated flag values from the Evaluation Server, so they do not need a new version comparison implementation. They must send the version attribute as a string and connect to an Evaluation Server that supports SemVer operators. HTTP evaluation also requires this server support.
 
 ## Setting the default rule when the flag is ON <a href="#setting-the-default-rule" id="setting-the-default-rule"></a>
 
