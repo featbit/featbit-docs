@@ -112,7 +112,7 @@ Use SemVer operators when comparing versions. Ordinary string equality does not 
 
 Values must be valid version strings. Prefixes such as `v2.1.0`, surrounding whitespace, leading zeroes such as `02.1.0`, and package version ranges such as `^2.1.0` or `2.x` are not supported.
 
-If the user's attribute is missing, empty, or invalid, the condition does not match, including **SemVer is not one of**. Invalid rule values also do not match; for list operators, the list must be non-empty and every entry must be a valid version string.
+If the user's attribute is missing, empty, or invalid, the condition does not match, including **SemVer is not one of**.
 
 #### SDK and server compatibility
 
@@ -139,7 +139,7 @@ For server-side OpenFeature integrations, use the following provider versions or
 | Python | [1.3.0](https://github.com/featbit/openfeature-provider-python-server/releases/tag/v1.3.0) |
 | Rust | [0.3.0](https://github.com/featbit/openfeature-provider-rust-server/releases/tag/v0.3.0) |
 
-Client-side SDKs and OpenFeature providers receive evaluated flag values from the Evaluation Server, so they do not need a new version comparison implementation. They must send the version attribute as a string and connect to an Evaluation Server that supports SemVer operators. HTTP evaluation also requires this server support.
+Client-side SDKs and their OpenFeature providers receive evaluated flag values from the Evaluation Server, so they do not need a new version comparison implementation. They must send the version attribute as a string and connect to an Evaluation Server that supports SemVer operators. HTTP evaluation also requires this server support.
 
 ## Setting the default rule when the flag is ON <a href="#setting-the-default-rule" id="setting-the-default-rule"></a>
 
