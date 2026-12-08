@@ -3203,26 +3203,6 @@
                     }
                   ]
                 },
-                "Archive the flag": {
-                  "value": [
-                    {
-                      "value": true,
-                      "path": "/isArchived",
-                      "op": "replace",
-                      "from": null
-                    }
-                  ]
-                },
-                "Restore the flag": {
-                  "value": [
-                    {
-                      "value": false,
-                      "path": "/isArchived",
-                      "op": "replace",
-                      "from": null
-                    }
-                  ]
-                },
                 "Enable the flag": {
                   "value": [
                     {
@@ -7929,26 +7909,6 @@
                     {
                       "value": "new description",
                       "path": "/description",
-                      "op": "replace",
-                      "from": null
-                    }
-                  ]
-                },
-                "Archive the segment": {
-                  "value": [
-                    {
-                      "value": true,
-                      "path": "/isArchived",
-                      "op": "replace",
-                      "from": null
-                    }
-                  ]
-                },
-                "Restore the segment": {
-                  "value": [
-                    {
-                      "value": false,
-                      "path": "/isArchived",
                       "op": "replace",
                       "from": null
                     }
