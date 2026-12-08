@@ -28,10 +28,6 @@ To getting started with our SDKs, we offer two ways:
 - Follow the guide in the portal to quickly implement SDK in your project. You can read quick start guide [here](../getting-started/connect-an-sdk.mdx).
 - Read the README file of the SDK on GitHub to manually implement SDK in your project.
 
-## Semantic version targeting
-
-You can target users by a version attribute such as `appVersion`. Server-side SDKs require a version that supports SemVer operators; client-side SDKs rely on support in the Evaluation Server. See [Semantic version comparisons](../feature-flags/targeting-users-with-flags/targeting-rules.mdx#semantic-version-comparisons) for version formats, examples, and the SDK and server compatibility requirements.
-
 ## Supported SDKs
 
 Choose a client-side or server-side SDK based on where your application runs. Client-side SDKs include SDKs for web, mobile, desktop, and embedded applications.
