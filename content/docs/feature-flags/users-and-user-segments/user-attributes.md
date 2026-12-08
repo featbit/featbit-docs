@@ -24,8 +24,6 @@ Here is what the rule would look like:
 
 After you have set up the conditions for your rule, you can decide whether your users will receive one variation, or a percentage rollout across several variations. To learn more, read [Targeting rules](../targeting-users-with-flags/targeting-rules.mdx).
 
-To target users by application version, pass a custom attribute such as `appVersion` with the string value `"2.1.0"` through your SDK, then select a **SemVer** operator in the targeting rule. See [Semantic version comparisons](../targeting-users-with-flags/targeting-rules.mdx#semantic-version-comparisons) for supported formats, pre-release ordering, and compatibility requirements.
-
 ## Viewing and managing users 
 
 By default, all of the attributes in your user objects are sent to FeatBit. This data lets FeatBit determine the expected flag variations for users and powers the autocomplete functionality throughout the FeatBit user interface (UI).
