@@ -84,7 +84,7 @@ FeatBit supports the following operators:
 ### Semantic version comparisons
 
 <Callout type="info">
-Semantic version targeting is available in **FeatBit v6.1.4 and later**.
+Semantic version targeting is available in **FeatBit v6.1.4+** and **FeatBit Agent v2.2.0+**.
 </Callout>
 
 Use semantic version (SemVer) operators to target users by an application or device version. These operators work in both flag targeting rules and user segment rules.
@@ -124,7 +124,7 @@ Server-side SDKs evaluate rules locally. The table lists the minimum versions fo
 | Rust | [0.3.0](https://github.com/featbit/featbit-rust-sdk/releases/tag/v0.3.0) | [0.3.0](https://github.com/featbit/openfeature-provider-rust-server/releases/tag/v0.3.0) |
 | Ruby | Not supported in [0.1.0](https://github.com/featbit/featbit-ruby-server-sdk/releases/tag/v0.1.0) | — |
 
-Client-side SDKs receive evaluated flag values from the Evaluation Server or FeatBit Agent. If you use a client-side SDK or OpenFeature provider, send the version attribute as a string and connect to an Evaluation Server or FeatBit Agent that supports SemVer operators. HTTP evaluation also requires this server support.
+Client-side SDKs receive flag values evaluated by the Evaluation Server or FeatBit Agent. Make sure your FeatBit and FeatBit Agent versions support SemVer targeting.
 
 ## Setting the default rule when the flag is ON <a href="#setting-the-default-rule" id="setting-the-default-rule"></a>
 
