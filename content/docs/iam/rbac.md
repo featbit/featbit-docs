@@ -341,20 +341,17 @@ Create the policy `Project A Dev` as below:
 1. Create a policy named `Project A Dev`. Resource Name (RN) is `policy/Project A Dev`.
 2. Add a permission for feature-flag level access in `dev` environment:
     - Control Level: `Feature Flag`
-    - Resource Selector: `All resources`
+    - Resource Selector: `Specific resources`, then add the custom RN `project/demo:env/dev:flag/*` (see [Limit Access to Specific Resources with Custom Resource Names (RN)](#limit-access-to-specific-resources-with-custom-resource-names-rn))
     - Allow or Deny: `Allow`
     - Actions: all actions for feature flags.
 3. Add a permission for specific feature-flag in `prod` environment:
     - Control Level: `Feature Flag`
-    - Resource Selector: `Specific resources`, then add the custom RN `project/demo:env/prod:flag/<flag-key>` (see [Limit Access to Specific Resources with Custom Resource Names (RN)](#limit-access-to-specific-resources-with-custom-resource-names-rn))
+    - Resource Selector: `Specific resources`, then add the custom RN `project/demo:env/prod:flag/<flag-key>`
     - Allow or Deny: `Allow`
     - Actions: `UpdateFlagTags`, `UpdateFlagDefaultRule`, `UpdateFlagIndividualTargeting`, `UpdateFlagTargetingRules`
 
-![](../iam/assets/rbac/example-dev-001-1.png)
-![](../iam/assets/rbac/example-dev-001-2.png)
-
-5. Save the policy.
-6. Assign both policies `Project A QA` and `Project A Dev` to group `Project A Devs`.
+4. Save the policy.
+5. Assign both policies `Project A QA` and `Project A Dev` to group `Project A Devs`.
 
 This combination may not satisfy your feeling caused by `Project A QA` name, but it shows you another way to achieve complex access control requirements by combining multiple policies.
 
