@@ -34,4 +34,4 @@ The **Users** list shows stored user information. A user will appear on the list
 
 ## Removing a user
 
-For now, you can't remove/delete a user. You can post your feedback in [FeatBit GitHub's issues or discussion](https://github.com/featbit/featbit). You can contact your engineer to delete users in MongoDB database.
+On the **End Users** page, you can [delete an end user](/data-import-and-export/end-users#delete-an-end-user) from the current environment. The user may reappear if an SDK reports the same key ID again.
