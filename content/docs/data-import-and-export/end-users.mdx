@@ -4,35 +4,38 @@ title: End Users
 
 ## Overview
 
-This topic explains how to download and upload end users for current environment.
+Select an environment and open **End Users** to download, import, or delete users. Use **Display** to show additional properties such as Plan and Region.
 
-Here is an image of the download/upload end-user page:
-
-![](../data-import-and-export/assets/end-users/001.png)
+![End Users page with Plan and Region columns and actions for each user](./assets/end-users/end-users-overview.webp)
 
 ## Download
 
-To download current environment end-users:
+Search by name or key ID to download only matching users. Clear the search to include all users in the current environment.
 
-1. Navigate to the **End Users** page.
-2. Click the three dots button.
-3. Click **Download**.
+Open the three-dot menu next to **Properties** and select **Download**.
 
-The server will then return a json file which contains all end-users and all user properties.
+![Download menu with the user list filtered to Maya Rivera](./assets/end-users/download-menu.webp)
+
+Click **Continue** to download a JSON file containing the matching users and the environment's user property names.
+
+![Download End Users dialog confirming that the current filters apply](./assets/end-users/download-confirmation.webp)
 
 ## Upload
 
-To upload current environment end-users:
+Click **Import**. In the **Import users** dialog, click **View template** to check the JSON format. Drag your file into the upload area or click the area to select a file.
 
-1. Navigate to the **End Users** page.
-2. Click the **Import** button.
-![](../data-import-and-export/assets/end-users/002.png)
-
-3. In the **Import users** dialog, drag and drop the file containing user data.
+![Import users dialog with a template link and a drop area for JSON files up to 500 MB](./assets/end-users/import-users.webp)
 
 <Callout type="info">
-When you upload end-users to the server:
-
-- For users, only insert/update operations will be executed.
-- For user properties, only insert operation will be executed.
+FeatBit creates or updates users by `keyId` and adds new user properties. Existing property definitions are preserved.
 </Callout>
+
+## Delete an end user
+
+1. Select the environment and open **End Users**.
+2. Find the user by name or key ID and click **Delete** in the **Actions** column.
+3. Check the key ID in the confirmation dialog, then click **Delete**.
+
+![Delete end user confirmation for user-1042 with a warning about SDK reporting](./assets/end-users/delete-end-user-confirmation.webp)
+
+Deletion affects only the current environment. The user may reappear if an SDK reports the same key ID again.
