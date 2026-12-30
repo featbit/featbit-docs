@@ -11,11 +11,11 @@ _openapi:
     headings: []
     contents:
       - content: >-
-          Adds an existing workspace user to the current organization. If no
-          user with the given email exists
+          Adds an existing account to this organization. If the email is not
+          registered, a new local account is
 
-          in the workspace, a new local account is automatically registered and
-          then added to the organization.
+          created and its initial password is returned once. Existing accounts
+          return a null initial password.
 
 
           If neither `policyIds` nor `groupIds` are provided, the organization's

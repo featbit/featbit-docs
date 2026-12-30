@@ -4951,7 +4951,7 @@
           "Group"
         ],
         "summary": "Delete a group",
-        "description": "Permanently delete a group and all its associated data. This action cannot be undone.",
+        "description": "Permanently delete a group and all its associated data. This action cannot be undone.\nRemove the group from the organization's default permissions before deleting it.",
         "parameters": [
           {
             "name": "id",
@@ -5737,7 +5737,7 @@
           "Member"
         ],
         "summary": "Add a member user to the organization",
-        "description": "Adds an existing workspace user to the current organization. If no user with the given email exists\nin the workspace, a new local account is automatically registered and then added to the organization.\n\nIf neither `policyIds` nor `groupIds` are provided, the organization's default permissions\nare applied to the new member.",
+        "description": "Adds an existing account to this organization. If the email is not registered, a new local account is\ncreated and its initial password is returned once. Existing accounts return a null initial password.\n\nIf neither `policyIds` nor `groupIds` are provided, the organization's default permissions\nare applied to the new member.",
         "parameters": [
           {
             "name": "Organization",
@@ -5760,17 +5760,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AddMember"
+                "$ref": "#/components/schemas/AddMemberPayload"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/AddMember"
+                "$ref": "#/components/schemas/AddMemberPayload"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/AddMember"
+                "$ref": "#/components/schemas/AddMemberPayload"
               }
             }
           },
@@ -5782,7 +5782,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BooleanApiResponse"
+                  "$ref": "#/components/schemas/AddMemberResultApiResponse"
                 }
               }
             }
@@ -7169,7 +7169,7 @@
           "Policy"
         ],
         "summary": "Delete a policy",
-        "description": "Permanently delete a policy and all its associated data. This action cannot be undone.",
+        "description": "Permanently delete a policy and all its associated data. This action cannot be undone.\nRemove the policy from the organization's default permissions before deleting it.",
         "parameters": [
           {
             "name": "policyId",
@@ -9552,17 +9552,9 @@
   },
   "components": {
     "schemas": {
-      "AddMember": {
+      "AddMemberPayload": {
         "type": "object",
         "properties": {
-          "workspaceId": {
-            "description": "The ID of the workspace to which the user belongs. Retrieved from the request header.",
-            "$ref": "#/components/schemas/Guid"
-          },
-          "organizationId": {
-            "description": "The ID of the organization to which the user will be added. Retrieved from the request header.",
-            "$ref": "#/components/schemas/Guid"
-          },
           "email": {
             "description": "The email of the user to be added to the organization.",
             "$ref": "#/components/schemas/String"
@@ -9576,6 +9568,47 @@
             "$ref": "#/components/schemas/GuidICollection"
           }
         }
+      },
+      "AddMemberResult": {
+        "type": "object",
+        "properties": {
+          "initialPassword": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "The initial password, returned only when this request creates a new account.",
+                "$ref": "#/components/schemas/String"
+              }
+            ]
+          }
+        }
+      },
+      "AddMemberResultApiResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "description": "Indicating whether the API call was successful.",
+            "$ref": "#/components/schemas/Boolean"
+          },
+          "errors": {
+            "description": "A collection of error messages returned by the API call.",
+            "$ref": "#/components/schemas/StringIEnumerable"
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "The data returned by the API call.",
+                "$ref": "#/components/schemas/AddMemberResult"
+              }
+            ]
+          }
+        },
+        "description": "Represents the response of an API call."
       },
       "AuditLogVm": {
         "type": "object",
@@ -12581,13 +12614,13 @@
           "email": {
             "$ref": "#/components/schemas/String"
           },
+          "origin": {
+            "$ref": "#/components/schemas/String"
+          },
           "name": {
             "$ref": "#/components/schemas/String"
           },
           "invitorId": {
-            "$ref": "#/components/schemas/String"
-          },
-          "initialPassword": {
             "$ref": "#/components/schemas/String"
           },
           "groups": {
@@ -13378,16 +13411,6 @@
       "QueryExperimentStats": {
         "type": "object",
         "properties": {
-          "runId": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/GuidNullable"
-              }
-            ]
-          },
           "envId": {
             "$ref": "#/components/schemas/Guid"
           },
