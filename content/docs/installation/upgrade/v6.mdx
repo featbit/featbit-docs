@@ -5,6 +5,25 @@ description: Release-by-release upgrade notes for stable FeatBit v6 versions.
 
 This page records upgrades between stable v6 releases. Read the [general upgrade guidelines](/installation/upgrade/general-guidelines) before upgrading. If you are moving from v5 to v6, follow [Upgrade to v6](/installation/upgrade/upgrade-to-v6) first, then apply the relevant entries below.
 
+## v6.1.6
+
+**Upgrade status:** Update the FeatBit application images from `6.1.5` to `6.1.6`. No database migration is required.
+
+**Release:** [v6.1.6 on GitHub](https://github.com/featbit/featbit/releases/tag/6.1.6).
+
+**Before upgrading:** If you use `POST /api/v1/members/add`, update your integration to read `data` as an object in successful responses.
+
+| When adding a member | `data` in v6.1.5 | `data` in v6.1.6 |
+|---|---|---|
+| FeatBit creates a new local account | `true` | `{ "initialPassword": "<generated password>" }` |
+| The account already exists | `true` | `{ "initialPassword": null }` |
+
+**FeatBit returns the initial password only once.** Read `data.initialPassword` from the creation response and share it securely with the new member. Avoid logging the response body. Member list and detail endpoints no longer return `initialPassword`.
+
+The Experiment Stats API now ignores `runId`. Querying statistics no longer changes experiment assignments.
+
+**What's changed:** Administrators on self-hosted installations can [reset local members' passwords](/iam/teams#reset-a-members-password). You can also [delete an end user](/data-import-and-export/end-users#delete-an-end-user) from the current environment. FeatBit now enforces stricter organization and environment permissions and prevents users from granting service tokens permissions they do not have.
+
 ## v6.1.5
 
 **Upgrade status:** You can upgrade from `6.1.4` by updating the FeatBit application images to `6.1.5`. No FeatBit database migration is required.

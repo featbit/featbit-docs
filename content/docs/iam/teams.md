@@ -8,70 +8,80 @@ This topic explains how to manage team members, team maintainers, and team permi
 
 ## Managing members in default Team
 
-At the moment, FeatBit provides only one default team. You can create, update, delete and manage members on the team page in the IAM section.
+Open **IAM → Team** to manage members of the current organization.
 
-![](../iam/assets/teams/001.png)
-
-### Adding a member to the team
-
-1. Navigate to the Team page in the IAM section.
-2. Click **Add member** button. The "Add team member" dialog appears.
-3. Enter the email of the member.
-4. Choose the initial permission of the member.
-5. Choose the initial group.
-6. Click **Add member** button to create a new member.
-
-![](../iam/assets/teams/002.webp)
-
-The new member was created with an initial password. It would be best if you paste it to your colleague.
-
-![](../iam/assets/teams/003.webp)
-
-
-### Delete a member from the team
-
-You can remove a member from **IAM - Team** page. Click the **Manage** then **Remove** button of the member/user you want to delete from the list. Member/User won't be able to log in if it's not in the team list.
-
-![](../iam/assets/teams/004.webp)
-
-### Update member information
-
-Only members him/her-self can modify his/her information, it includes email and name. Members can change their information on the Profile page.
-
-![](../iam/assets/teams/005.webp)
+![Team page with member emails, names, groups, and actions](../iam/assets/teams/member-list.png)
 
 ### Member list
 
-You can filter members by email.
+Enter all or part of a member's email address in **Filter by email** to find them.
 
-![](../iam/assets/teams/006.png)
+![Team filtered by Maya's email address](../iam/assets/teams/filter-members-by-email.png)
+
+### Adding a member to the team
+
+1. On the **Team** page, click **Add member**.
+2. Enter the member's email address.
+3. Select at least one policy or group, then click **Add member**.
+
+![Add team member with the Product group selected](../iam/assets/teams/add-member.webp)
+
+If FeatBit creates a new local account, the **Member added** dialog shows the initial password **only once**. Copy it before clicking **Done**, share it securely with the member, and ask them to change it after signing in. You cannot retrieve it from the member list.
+
+![Member added dialog after copying the initial password, with the password hidden for this example](../iam/assets/teams/member-added-initial-password.webp)
+
+If the account already exists, the member keeps their current sign-in method.
+
+### Reset a member's password
+
+On self-hosted installations, you can reset another member's password if they have a local account that belongs only to this workspace.
+
+You need permission to manage IAM in every organization the member belongs to. If the member is an Administrator in an organization, you must be an Owner of that organization. Owners must change their own passwords from their profile.
+
+On the **Team** page, find the member and select **Manage → Reset password**.
+
+![Manage menu with Reset password and the two options for removing access](../iam/assets/teams/manage-member-menu.webp)
+
+Check the email address and click **Reset password**. The reset applies to all of the member's organizations. Existing sessions can no longer renew their access tokens.
+
+![Confirmation that resetting Maya's password affects all her organizations](../iam/assets/teams/reset-password-confirmation.webp)
+
+Copy the new password before clicking **Done** and share it securely with the member. FeatBit shows it only once.
+
+![Password reset dialog with the new password hidden for this example](../iam/assets/teams/reset-password-success.webp)
+
+### Delete a member from the team
+
+On the **Team** page, open **Manage** next to the member. Select **This organization** to remove access to the current organization or **Entire workspace** to remove access to all organizations in the workspace. Check the scope and click **Remove**.
+
+![Confirmation to remove a member from the current organization](../iam/assets/teams/remove-member-confirmation.webp)
+
+### Update member information
+
+Members can update their own name and email address on the **Profile** page. Edit the account details and click **Save profile**. Members with local accounts can also change their password here.
+
+![Profile page with account details and password settings for a local account](../iam/assets/teams/profile-settings.webp)
 
 ## Assign permission policies to a member
 
-Permissions are managed on the Policy page. You can configure member's policies on the **Direct policies** tab on the member detail page.
+On the **Team** page, click **Details** next to the member and open **Direct policies**. Click **Attach policies**, select one or more policies, then click **Attach**.
 
-1. Click the **Attach policies** button, the **attach policies to xxx** drawer should appear
-2. Select the policies, if too many policies, you can filter with policy name.
-3. Click **Attach** button
-4. You can click **Remove** to detach the policy from the team memebr.
+![Attach policies drawer with Developer selected for Maya](../iam/assets/teams/attach-policies.png)
 
-![](../iam/assets/teams/007.webp)
+The policy appears under **Direct policies**. Click **Remove** to detach it from the member.
 
-![](../iam/assets/teams/011.png)
-
-If a member is added to a group, this user will also inherit the policies from this group.
-
-![](../iam/assets/teams/008.webp)
+![Developer policy assigned directly to Maya with Details and Remove actions](../iam/assets/teams/direct-policies.webp)
 
 ## Assign a member to a group
 
-You can give member one or multiple groups, this member will inherit all permision policies of these groups. You can configure member's groups on the **Groups** tab on the member detail page.
+Open **Groups** on the member's detail page. Click **Add to groups**, select one or more groups, then click **Add**.
 
-![](../iam/assets/teams/009.webp)
+![Add Maya to groups drawer with Engineering selected](../iam/assets/teams/add-member-to-groups.webp)
 
-* Click the **Add to groups** button, the **add xxx to groups** drawer should appear
-* Select the groups, if too many groups, you can filter with group name.
-* Click **Add** button
-* You can click **Remove** to detach the group from the user(member).
+The **Groups** tab lists the member's groups. Click **Remove** next to a group to remove the member from it.
 
-![](../iam/assets/teams/010.webp)
+![Maya belongs to the Product and Engineering groups](../iam/assets/teams/member-groups.webp)
+
+Members inherit the policies of their groups. Open **Inherited policies** to see which group grants each policy. In this example, Maya still has the **Developer** policy through **Engineering** after the direct assignment was removed.
+
+![Inherited policies showing the Developer policy granted through Engineering](../iam/assets/teams/inherited-policies.webp)
